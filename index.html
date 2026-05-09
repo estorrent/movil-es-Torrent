@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#1A1A18">
+<title>Es Torrent · Wellness & Sports Retreat · Mallorca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:  #1A1A18;
+  --topo:   #6E6456;
+  --olive:  #6B7355;
+  --teal:   #7FA99A;
+  --mint:   #A8C4BC;
+  --gold:   #B8963E;
+  --beige:  #C8BBA8;
+  --linen:  #E2DDD4;
+  --cream:  #EDE9E0;
+  --off:    #F5F2EB;
+  --white:  #FAFAF8;
+
+  --nav-h: 60px;
+  --px: 1.25rem;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--off);
+  color: var(--black);
+  overflow-x: hidden;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  height: var(--nav-h);
+  background: rgba(26,26,24,0.98);
+  border-bottom: 1px solid rgba(184,150,62,.18);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--px);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 600;
+  letter-spacing: .14em; color: var(--white);
+  text-decoration: none;
+}
+.hamburger {
+  width: 40px; height: 40px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--beige);
+  transition: transform .3s, opacity .3s, background .3s;
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); background: var(--gold); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); background: var(--gold); }
+
+/* ─── DRAWER ─── */
+.drawer {
+  position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0;
+  background: var(--black); z-index: 200;
+  display: flex; flex-direction: column;
+  padding: 2.5rem var(--px) 2rem;
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+  overflow-y: auto;
+}
+.drawer.open { transform: translateX(0); }
+.drawer a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 300;
+  color: var(--white); text-decoration: none;
+  padding: .6rem 0;
+  border-bottom: 1px solid rgba(200,187,168,.1);
+  transition: color .2s;
+}
+.drawer a:hover { color: var(--teal); }
+.drawer-cta {
+  margin-top: 2rem;
+  background: var(--gold) !important;
+  color: var(--black) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: .82rem !important;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 500 !important;
+  padding: 1rem !important;
+  text-align: center;
+  border-radius: 2px;
+  border: none !important;
+}
+.drawer-bottom {
+  margin-top: auto;
+  padding-top: 2rem;
+  font-size: .8rem; color: var(--topo);
+  font-style: italic;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100svh;
+  background: var(--black);
+  display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: flex-end;
+  padding: calc(var(--nav-h) + 2rem) var(--px) 3.5rem;
+  position: relative; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+}
+.orb1 {
+  width: 280px; height: 280px;
+  top: -80px; right: -80px;
+  background: radial-gradient(circle, rgba(127,169,154,.13) 0%, transparent 65%);
+}
+.orb2 {
+  width: 200px; height: 200px;
+  bottom: 60px; left: -60px;
+  background: radial-gradient(circle, rgba(184,150,62,.09) 0%, transparent 65%);
+}
+.hero-eyebrow {
+  font-size: .68rem; letter-spacing: .24em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: .7rem;
+}
+.hero-eyebrow::before { content:''; width: 20px; height: 1px; background: var(--gold); }
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.8rem, 18vw, 5.5rem);
+  font-weight: 300; line-height: 1;
+  color: var(--white); margin-bottom: .4rem;
+}
+.hero h1 em { font-style: italic; color: var(--teal); }
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .95rem; font-weight: 300;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--beige); margin-bottom: .8rem;
+}
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-style: italic;
+  color: var(--mint); margin-bottom: 2.5rem;
+}
+.hero-tagline span { margin: 0 .5rem; color: var(--topo); }
+.hero-btns { display: flex; flex-direction: column; gap: .75rem; width: 100%; }
+.btn-gold {
+  display: block; background: var(--gold); color: var(--black);
+  padding: 1rem; font-size: .8rem; letter-spacing: .12em;
+  text-transform: uppercase; font-weight: 500;
+  text-decoration: none; border-radius: 2px;
+  text-align: center; transition: background .2s;
+}
+.btn-gold:hover, .btn-gold:active { background: #d4aa4a; }
+.btn-ghost {
+  display: block; border: 1px solid rgba(200,187,168,.35);
+  color: var(--beige); padding: 1rem; font-size: .8rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px; text-align: center;
+  transition: border-color .2s, color .2s;
+}
+.btn-ghost:hover, .btn-ghost:active { border-color: var(--beige); color: var(--white); }
+
+/* ─── STRIP ─── */
+.strip {
+  background: var(--gold);
+  padding: .9rem var(--px);
+  overflow-x: auto; white-space: nowrap;
+  display: flex; gap: 2rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip-item { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--black); font-weight: 400; flex-shrink: 0; }
+.strip-item strong { font-weight: 700; }
+
+/* ─── SECTIONS ─── */
+section { padding: 3.5rem var(--px); }
+.s-label {
+  font-size: .68rem; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: .7rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.s-label::before { content:''; width: 18px; height: 1px; background: var(--gold); }
+.s-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300; line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.s-title em { font-style: italic; color: var(--teal); }
+.s-body { font-size: .95rem; color: var(--topo); line-height: 1.75; margin-bottom: 2rem; }
+
+/* ─── RETIROS ─── */
+#retiros { background: var(--off); }
+.retiros-list { display: flex; flex-direction: column; gap: 1.5px; background: var(--linen); }
+.retiro-card {
+  background: var(--white);
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(184,150,62,.08);
+  transition: box-shadow .2s;
+  active: none;
+}
+.retiro-card:active { box-shadow: inset 0 0 0 2px rgba(184,150,62,.3); }
+.retiro-img {
+  height: 160px; overflow: hidden;
+  position: relative;
+}
+.retiro-img-bg { width: 100%; height: 100%; transition: transform .5s; }
+.retiro-card:active .retiro-img-bg { transform: scale(1.03); }
+.bg-running  { background-color:#2d3a2e; background-image:repeating-linear-gradient(45deg,rgba(127,169,154,.1) 0,rgba(127,169,154,.1) 1px,transparent 0,transparent 50%); background-size:20px 20px; }
+.bg-cycling  { background-color:#2a2d20; background-image:repeating-linear-gradient(-45deg,rgba(184,150,62,.1) 0,rgba(184,150,62,.1) 1px,transparent 0,transparent 50%); background-size:20px 20px; }
+.bg-fitness  { background-color:#261e18; background-image:repeating-linear-gradient(0deg,rgba(110,100,86,.14) 0,rgba(110,100,86,.14) 1px,transparent 0,transparent 30%); background-size:30px 30px; }
+.bg-yoga     { background-color:#1e2a28; background-image:radial-gradient(circle,rgba(127,169,154,.14) 1px,transparent 1px); background-size:24px 24px; }
+.bg-triatlon { background-color:#1a2020; background-image:repeating-linear-gradient(90deg,rgba(107,115,85,.12) 0,rgba(107,115,85,.12) 1px,transparent 0,transparent 40px); background-size:40px 40px; }
+.bg-yoga2    { background-color:#231c1c; background-image:radial-gradient(circle,rgba(184,150,62,.12) 1px,transparent 1px); background-size:28px 28px; }
+.retiro-badge {
+  position: absolute; top: .9rem; left: .9rem;
+  background: var(--gold); color: var(--black);
+  font-size: .62rem; letter-spacing: .1em;
+  text-transform: uppercase; padding: .28rem .65rem; font-weight: 500;
+}
+.retiro-badge.sold { background: var(--topo); color: var(--white); }
+.retiro-badge.few  { background: #8B3A2A; color: var(--white); }
+.retiro-month {
+  position: absolute; top: .9rem; right: .9rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 300;
+  color: rgba(255,255,255,.25); line-height: 1;
+}
+.retiro-body { padding: 1.2rem 1rem 1rem; }
+.retiro-sport {
+  font-size: .65rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--teal);
+  margin-bottom: .3rem; font-weight: 500;
+}
+.retiro-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem; font-weight: 600;
+  color: var(--black); margin-bottom: .45rem;
+}
+.retiro-desc { font-size: .88rem; color: var(--topo); line-height: 1.6; margin-bottom: 1rem; }
+.retiro-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.meta-chip {
+  font-size: .72rem; color: var(--topo);
+  padding: .22rem .55rem; background: var(--cream); border-radius: 1px;
+}
+.meta-chip strong { color: var(--black); font-weight: 500; }
+.retiro-footer {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding-top: .9rem; border-top: 1px solid var(--linen);
+}
+.retiro-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 300; color: var(--black);
+}
+.retiro-price span { font-size: .75rem; color: var(--topo); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+.btn-reservar {
+  background: var(--black); color: var(--white);
+  padding: .6rem 1.1rem; font-size: .72rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px;
+  transition: background .2s; border: none;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+.btn-reservar:active { background: var(--olive); }
+.btn-reservar.disabled { background: var(--beige); cursor: not-allowed; }
+
+/* ─── EVENTOS ─── */
+#eventos { background: var(--cream); padding-bottom: 1rem; }
+.eventos-week { display: flex; flex-direction: column; gap: 1.5px; background: var(--linen); margin-bottom: 2rem; }
+.ev-card { background: var(--off); padding: 1.4rem 1rem; border-left: 3px solid; }
+.ev-card:nth-child(1) { border-color: var(--topo); }
+.ev-card:nth-child(2) { border-color: var(--olive); }
+.ev-card:nth-child(3) { border-color: var(--teal); }
+.ev-card:nth-child(4) { border-color: var(--gold); }
+.ev-week { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--beige); margin-bottom: .4rem; }
+.ev-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--black); margin-bottom: .3rem; }
+.ev-detail { font-size: .85rem; color: var(--topo); line-height: 1.6; margin-bottom: .7rem; }
+.ev-price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--black); }
+.ev-price small { font-size: .73rem; font-family: 'DM Sans', sans-serif; color: var(--topo); }
+
+.proximos { background: var(--white); border: 1px solid var(--linen); }
+.proximos-title { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--topo); font-weight: 500; padding: 1rem 1rem .8rem; border-bottom: 1px solid var(--linen); }
+.evento-row { padding: .9rem 1rem; border-bottom: 1px solid var(--linen); display: flex; flex-direction: column; gap: .5rem; }
+.evento-row:last-child { border-bottom: none; }
+.evento-row-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.evento-date { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; color: var(--black); min-width: 58px; }
+.evento-info { flex: 1; }
+.evento-name { font-size: .9rem; font-weight: 500; color: var(--black); }
+.evento-sub { font-size: .78rem; color: var(--topo); margin-top: .1rem; }
+.evento-spots { font-size: .75rem; color: var(--teal); font-weight: 500; white-space: nowrap; }
+.evento-spots.few { color: #8B3A2A; }
+.btn-ev-full {
+  display: block; width: 100%; background: transparent;
+  border: 1px solid var(--linen); color: var(--topo);
+  padding: .6rem; font-size: .72rem; letter-spacing: .08em;
+  text-transform: uppercase; cursor: pointer; border-radius: 2px;
+  font-family: 'DM Sans', sans-serif; transition: border-color .2s, color .2s;
+  text-align: center;
+}
+.btn-ev-full:active { border-color: var(--black); color: var(--black); }
+
+/* ─── EXPERIENCIA ─── */
+#experiencia { background: var(--black); }
+#experiencia .s-label { color: var(--gold); }
+#experiencia .s-title { color: var(--white); }
+#experiencia .s-body { color: var(--beige); }
+.exp-list { display: flex; flex-direction: column; gap: 1.5px; background: rgba(200,187,168,.1); }
+.exp-item { background: rgba(255,255,255,.03); padding: 1.4rem 1rem; border-left: 2px solid; }
+.exp-item:nth-child(1) { border-color: var(--topo); }
+.exp-item:nth-child(2) { border-color: var(--olive); }
+.exp-item:nth-child(3) { border-color: var(--teal); }
+.exp-item:nth-child(4) { border-color: var(--gold); }
+.exp-item:nth-child(5) { border-color: var(--mint); }
+.exp-item:nth-child(6) { border-color: var(--beige); }
+.exp-row { display: flex; align-items: flex-start; gap: .9rem; }
+.exp-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: .1rem; }
+.exp-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; color: var(--cream); margin-bottom: .3rem; }
+.exp-desc { font-size: .85rem; color: var(--topo); line-height: 1.6; }
+
+/* ─── CÓMO FUNCIONA ─── */
+#como { background: var(--off); }
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1.2rem 0; border-bottom: 1px solid var(--linen);
+  position: relative;
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--linen); background: var(--off);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 600;
+  color: var(--gold); flex-shrink: 0;
+}
+.step-body {}
+.step-title { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; color: var(--black); margin-bottom: .3rem; }
+.step-desc { font-size: .86rem; color: var(--topo); line-height: 1.65; }
+
+/* ─── FORMULARIO ─── */
+#inscripcion { background: var(--black); padding: 3.5rem var(--px) 4rem; }
+.form-header { margin-bottom: 2.2rem; }
+.form-header .s-label { color: var(--gold); }
+.form-header .s-title { color: var(--white); }
+.form-header .s-body { color: var(--beige); margin-bottom: 0; }
+.form-fields { display: flex; flex-direction: column; gap: .9rem; }
+.form-group { display: flex; flex-direction: column; gap: .4rem; }
+label {
+  font-size: .68rem; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--beige); font-weight: 400;
+}
+input, select, textarea {
+  width: 100%; background: rgba(255,255,255,.06);
+  border: 1px solid rgba(200,187,168,.2);
+  color: var(--white); padding: .85rem 1rem;
+  font-size: 16px; /* prevents iOS zoom */
+  font-family: 'DM Sans', sans-serif;
+  border-radius: 2px; outline: none;
+  transition: border-color .2s; -webkit-appearance: none;
+}
+input::placeholder, textarea::placeholder { color: var(--topo); }
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+select option { background: var(--black); color: var(--white); }
+textarea { resize: none; min-height: 90px; }
+.checkbox-label {
+  display: flex; align-items: flex-start; gap: .7rem;
+  cursor: pointer; text-transform: none;
+  letter-spacing: 0; font-size: .84rem;
+  color: var(--beige); font-weight: 400;
+}
+.checkbox-label input[type="checkbox"] {
+  width: 18px; height: 18px; flex-shrink: 0;
+  margin-top: 2px; accent-color: var(--gold);
+}
+.btn-submit {
+  width: 100%; background: var(--gold); color: var(--black);
+  padding: 1.1rem; font-size: .82rem; letter-spacing: .15em;
+  text-transform: uppercase; font-weight: 500;
+  border: none; cursor: pointer; border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  transition: background .2s; margin-top: .5rem;
+}
+.btn-submit:active { background: #d4aa4a; }
+.form-note { font-size: .78rem; color: var(--topo); line-height: 1.6; margin-top: .7rem; font-style: italic; text-align: center; }
+.form-success {
+  display: none; text-align: center;
+  padding: 2.5rem 1.5rem;
+  background: rgba(127,169,154,.08);
+  border: 1px solid rgba(127,169,154,.2);
+}
+.success-icon { font-size: 2.2rem; margin-bottom: .8rem; }
+.success-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--teal); margin-bottom: .5rem; }
+.success-body { font-size: .9rem; color: var(--beige); line-height: 1.7; }
+.whatsapp-btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin-top: 1.4rem; background: rgba(37,211,102,.12);
+  border: 1px solid rgba(37,211,102,.25); color: #4cd98a;
+  padding: .75rem 1.5rem; font-size: .78rem;
+  letter-spacing: .08em; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(200,187,168,.1);
+  padding: 2.5rem var(--px) 2rem;
+}
+.footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; letter-spacing: .12em; color: var(--white); margin-bottom: .4rem; }
+.footer-tagline { font-size: .85rem; color: var(--topo); line-height: 1.7; font-style: italic; font-family: 'Cormorant Garamond', serif; margin-bottom: 2rem; }
+.footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+.footer-col-title { font-size: .67rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: .8rem; font-weight: 500; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+.footer-links a { color: var(--beige); text-decoration: none; font-size: .85rem; }
+.footer-bottom { border-top: 1px solid rgba(200,187,168,.08); padding-top: 1.2rem; display: flex; flex-direction: column; gap: .3rem; font-size: .75rem; color: var(--topo); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.8); z-index: 400;
+  align-items: flex-end; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--off); width: 100%; max-width: 600px;
+  max-height: 90svh; overflow-y: auto;
+  border-top: 3px solid var(--gold);
+  border-radius: 6px 6px 0 0;
+  animation: slideUp .3s cubic-bezier(.4,0,.2,1);
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-handle { width: 36px; height: 4px; background: var(--linen); border-radius: 2px; margin: .8rem auto .4rem; }
+.modal-header { padding: .5rem 1.2rem 1rem; display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--linen); }
+.modal-close { background: none; border: none; cursor: pointer; color: var(--beige); font-size: 1.3rem; line-height: 1; padding: .2rem; margin-top: .2rem; }
+.modal-body { padding: 1.4rem 1.2rem 2rem; }
+.modal-sport { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin-bottom: .3rem; }
+.modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--black); margin-bottom: .2rem; }
+.modal-dates { font-size: .85rem; color: var(--topo); margin-bottom: 1.4rem; }
+.modal-section { margin-bottom: 1.3rem; }
+.modal-section-title { font-size: .67rem; letter-spacing: .18em; text-transform: uppercase; color: var(--topo); font-weight: 500; margin-bottom: .5rem; }
+.modal-list { list-style: none; display: flex; flex-direction: column; gap: .35rem; }
+.modal-list li { font-size: .88rem; color: var(--black); padding-left: 1rem; position: relative; line-height: 1.5; }
+.modal-list li::before { content: '—'; position: absolute; left: 0; color: var(--beige); font-size: .78rem; }
+.modal-price-row { display: flex; align-items: center; justify-content: space-between; background: var(--cream); padding: .9rem 1rem; margin-top: 1.4rem; }
+.modal-price-label { font-size: .78rem; color: var(--topo); }
+.modal-price-val { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--black); }
+.modal-price-val small { font-size: .82rem; font-family: 'DM Sans', sans-serif; color: var(--topo); }
+.btn-modal-cta {
+  display: block; width: 100%; background: var(--gold);
+  color: var(--black); padding: 1rem; font-size: .8rem;
+  letter-spacing: .12em; text-transform: uppercase; font-weight: 500;
+  text-align: center; border-radius: 2px; margin-top: .9rem;
+  border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+}
+.btn-modal-cta:active { background: #d4aa4a; }
+
+/* ─── FLOATING CTA ─── */
+.fab {
+  position: fixed; bottom: 1.5rem; right: 1.25rem; z-index: 150;
+  background: var(--gold); color: var(--black);
+  border: none; border-radius: 50px;
+  padding: .85rem 1.6rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .78rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.35);
+  transition: transform .2s, opacity .3s;
+  text-decoration: none; display: flex; align-items: center; gap: .4rem;
+}
+.fab:active { transform: scale(.96); }
+.fab.hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.hero-eyebrow { animation: fadeUp .6s ease both .15s; }
+.hero h1      { animation: fadeUp .6s ease both .3s; }
+.hero-sub     { animation: fadeUp .6s ease both .42s; }
+.hero-tagline { animation: fadeUp .6s ease both .52s; }
+.hero-btns    { animation: fadeUp .6s ease both .64s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ES TORRENT</a>
+  <button class="hamburger" id="hamburger" aria-label="Menú" onclick="toggleDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <a href="#retiros"     onclick="closeDrawer()">Retiros 2026</a>
+  <a href="#eventos"     onclick="closeDrawer()">Eventos semanales</a>
+  <a href="#experiencia" onclick="closeDrawer()">La experiencia</a>
+  <a href="#como"        onclick="closeDrawer()">Cómo funciona</a>
+  <a href="#inscripcion" class="drawer-cta" onclick="closeDrawer()">Reservar mi plaza →</a>
+  <div class="drawer-bottom">Sur de Mallorca · Entrenar · Descansar · Rendir</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-eyebrow">Sur de Mallorca · Wellness &amp; Sports Retreat</div>
+  <h1>Es <em>Torrent</em></h1>
+  <p class="hero-sub">Wellness &amp; Sports Retreat</p>
+  <p class="hero-tagline">Entrenar<span>·</span>Descansar<span>·</span>Rendir</p>
+  <div class="hero-btns">
+    <a href="#retiros" class="btn-gold">Ver retiros 2026</a>
+    <a href="#eventos" class="btn-ghost">Eventos semanales</a>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <span class="strip-item"><strong>12</strong> personas máx</span>
+  <span class="strip-item"><strong>7 días</strong> todo incluido</span>
+  <span class="strip-item"><strong>Running · Cycling · Yoga · Fitness</strong></span>
+  <span class="strip-item">Sur de <strong>Mallorca</strong></span>
+  <span class="strip-item">Desde <strong>2.250€</strong></span>
+</div>
+
+<!-- RETIROS -->
+<section id="retiros">
+  <div class="s-label">Training camps &amp; retiros 2026</div>
+  <h2 class="s-title">Elige tu <em>próximo reto</em></h2>
+  <p class="s-body">Retiros de 7 días, máximo 12 personas. Entrenamiento, nutrición y descanso personalizados. Traslado desde el aeropuerto incluido.</p>
+  <div class="retiros-list">
+
+    <div class="retiro-card" onclick="openModal('running-marzo')">
+      <div class="retiro-img"><div class="retiro-img-bg bg-running"></div>
+        <div class="retiro-badge">Disponible</div>
+        <div class="retiro-month">MAR</div>
+      </div>
+      <div class="retiro-body">
+        <div class="retiro-sport">Running</div>
+        <div class="retiro-title">Running Camp — Primavera</div>
+        <p class="retiro-desc">Prepara la Mitja Marató de Palma o cualquier carrera de primavera. Rodajes, series y recuperación activa.</p>
+        <div class="retiro-meta">
+          <span class="meta-chip">📅 <strong>14–20 Mar 2026</strong></span>
+          <span class="meta-chip">👥 <strong>8/12</strong> plazas</span>
+          <span class="meta-chip">🌡 18–22ºC</span>
+        </div>
+        <div class="retiro-footer">
+          <div class="retiro-price">2.250€ <span>/ persona</span></div>
+          <button class="btn-reservar">Reservar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="retiro-card" onclick="openModal('ciclismo-abril')">
+      <div class="retiro-img"><div class="retiro-img-bg bg-cycling"></div>
+        <div class="retiro-badge few">Últimas plazas</div>
+        <div class="retiro-month">ABR</div>
+      </div>
+      <div class="retiro-body">
+        <div class="retiro-sport">Ciclismo</div>
+        <div class="retiro-title">Cycling Camp — Mallorca 312</div>
+        <p class="retiro-desc">Preparación para la Mallorca 312 y otras gran fondos. Rutas personalizadas por los mejores puertos.</p>
+        <div class="retiro-meta">
+          <span class="meta-chip">📅 <strong>4–10 Abr 2026</strong></span>
+          <span class="meta-chip">👥 <strong>10/12</strong> plazas</span>
+        </div>
+        <div class="retiro-footer">
+          <div class="retiro-price">2.250€ <span>/ persona</span></div>
+          <button class="btn-reservar">Reservar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="retiro-card" onclick="openModal('fitness-mayo')">
+      <div class="retiro-img"><div class="retiro-img-bg bg-fitness"></div>
+        <div class="retiro-badge">Disponible</div>
+        <div class="retiro-month">MAY</div>
+      </div>
+      <div class="retiro-body">
+        <div class="retiro-sport">Fitness &amp; Fuerza</div>
+        <div class="retiro-title">Fitness Camp — Recuperación</div>
+        <p class="retiro-desc">Fuerza funcional, movilidad y nutrición de calidad tras la temporada de carreras.</p>
+        <div class="retiro-meta">
+          <span class="meta-chip">📅 <strong>2–8 May 2026</strong></span>
+          <span class="meta-chip">👥 <strong>5/12</strong> plazas</span>
+        </div>
+        <div class="retiro-footer">
+          <div class="retiro-price">2.250€ <span>/ persona</span></div>
+          <button class="btn-reservar">Reservar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="retiro-card" onclick="openModal('yoga-febrero')">
+      <div class="retiro-img"><div class="retiro-img-bg bg-yoga"></div>
+        <div class="retiro-badge sold">Completo</div>
+        <div class="retiro-month">FEB</div>
+      </div>
+      <div class="retiro-body">
+        <div class="retiro-sport">Yoga &amp; Bienestar</div>
+        <div class="retiro-title">Retiro de Yoga — Febrero</div>
+        <p class="retiro-desc">Una semana para redefinir intenciones. Yoga, meditación y cocina ecológica del huerto propio.</p>
+        <div class="retiro-meta">
+          <span class="meta-chip">📅 <strong>7–13 Feb 2026</strong></span>
+          <span class="meta-chip">👥 <strong>12/12</strong> plazas</span>
+        </div>
+        <div class="retiro-footer">
+          <div class="retiro-price">2.250€ <span>/ persona</span></div>
+          <button class="btn-reservar disabled" onclick="event.stopPropagation()">Completo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="retiro-card" onclick="openModal('triatlon-sep')">
+      <div class="retiro-img"><div class="retiro-img-bg bg-triatlon"></div>
+        <div class="retiro-badge">Disponible</div>
+        <div class="retiro-month">SEP</div>
+      </div>
+      <div class="retiro-body">
+        <div class="retiro-sport">Triatlón</div>
+        <div class="retiro-title">Triathlon Camp — Septiembre</div>
+        <p class="retiro-desc">Preparación integral: natación en mar abierto, ciclismo y running en el mejor clima del año.</p>
+        <div class="retiro-meta">
+          <span class="meta-chip">📅 <strong>5–11 Sep 2026</strong></span>
+          <span class="meta-chip">👥 <strong>3/12</strong> plazas</span>
+        </div>
+        <div class="retiro-footer">
+          <div class="retiro-price">2.250€ <span>/ persona</span></div>
+          <button class="btn-reservar">Reservar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="retiro-card" onclick="openModal('yoga-diciembre')">
+      <div class="retiro-img"><div class="retiro-img-bg bg-yoga2"></div>
+        <div class="retiro-badge">Disponible</div>
+        <div class="retiro-month">DIC</div>
+      </div>
+      <div class="retiro-body">
+        <div class="retiro-sport">Yoga &amp; Meditación</div>
+        <div class="retiro-title">Retiro de Cierre — Diciembre</div>
+        <p class="retiro-desc">Cierra el año con intención. Yoga restaurativo, reflexión guiada y cocina de temporada.</p>
+        <div class="retiro-meta">
+          <span class="meta-chip">📅 <strong>12–18 Dic 2026</strong></span>
+          <span class="meta-chip">👥 <strong>2/12</strong> plazas</span>
+        </div>
+        <div class="retiro-footer">
+          <div class="retiro-price">2.250€ <span>/ persona</span></div>
+          <button class="btn-reservar">Reservar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos">
+  <div class="s-label">Eventos semanales</div>
+  <h2 class="s-title">Cada semana, <em>una experiencia</em></h2>
+  <p class="s-body">Sin alojamiento, con toda la experiencia. Actividad + comida + comunidad. Para residentes y turistas.</p>
+  <div class="eventos-week">
+    <div class="ev-card">
+      <div class="ev-week">Semana 1</div>
+      <div class="ev-name">Cycling Club</div>
+      <p class="ev-detail">Ruta en grupo por el sur de Mallorca. Todos los niveles. Desayuno en la finca incluido.</p>
+      <div class="ev-price">45€ <small>/ persona</small></div>
+    </div>
+    <div class="ev-card">
+      <div class="ev-week">Semana 2</div>
+      <div class="ev-name">Functional Training</div>
+      <p class="ev-detail">Sesión de fuerza funcional con entrenador. Brunch saludable incluido.</p>
+      <div class="ev-price">35€ <small>/ persona</small></div>
+    </div>
+    <div class="ev-card">
+      <div class="ev-week">Semana 3</div>
+      <div class="ev-name">Running Club</div>
+      <p class="ev-detail">Rodaje en grupo, distintos ritmos. Comida post-entreno en la finca.</p>
+      <div class="ev-price">40€ <small>/ persona</small></div>
+    </div>
+    <div class="ev-card">
+      <div class="ev-week">Semana 4</div>
+      <div class="ev-name">Yoga &amp; Pilates</div>
+      <p class="ev-detail">Clase en el espacio exterior. Snack saludable y tiempo libre después.</p>
+      <div class="ev-price">35€ <small>/ persona</small></div>
+    </div>
+  </div>
+
+  <div class="proximos">
+    <div class="proximos-title">Próximos eventos — Mayo 2026</div>
+    <div class="evento-row">
+      <div class="evento-row-top">
+        <div class="evento-date">Sáb 10</div>
+        <div class="evento-info">
+          <div class="evento-name">Cycling Club — Ruta Cap Blanc</div>
+          <div class="evento-sub">8:00h · 65 km · 45€</div>
+        </div>
+        <div class="evento-spots">7 plazas</div>
+      </div>
+      <button class="btn-ev-full" onclick="scrollToForm()">Apuntarme →</button>
+    </div>
+    <div class="evento-row">
+      <div class="evento-row-top">
+        <div class="evento-date">Sáb 17</div>
+        <div class="evento-info">
+          <div class="evento-name">Functional Training + Brunch</div>
+          <div class="evento-sub">9:30h · 90 min · 35€</div>
+        </div>
+        <div class="evento-spots">12 plazas</div>
+      </div>
+      <button class="btn-ev-full" onclick="scrollToForm()">Apuntarme →</button>
+    </div>
+    <div class="evento-row">
+      <div class="evento-row-top">
+        <div class="evento-date">Sáb 24</div>
+        <div class="evento-info">
+          <div class="evento-name">Running Club — 10K tempo</div>
+          <div class="evento-sub">8:30h · 40€</div>
+        </div>
+        <div class="evento-spots few">3 plazas</div>
+      </div>
+      <button class="btn-ev-full" onclick="scrollToForm()">Apuntarme →</button>
+    </div>
+    <div class="evento-row">
+      <div class="evento-row-top">
+        <div class="evento-date">Dom 25</div>
+        <div class="evento-info">
+          <div class="evento-name">Yoga al amanecer</div>
+          <div class="evento-sub">7:30h · Al aire libre · 35€</div>
+        </div>
+        <div class="evento-spots">15 plazas</div>
+      </div>
+      <button class="btn-ev-full" onclick="scrollToForm()">Apuntarme →</button>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="s-label">La experiencia</div>
+  <h2 class="s-title">Todo lo que <em>necesitas</em></h2>
+  <p class="s-body">Cada detalle está pensado para que solo te preocupes de entrenar y descansar.</p>
+  <div class="exp-list">
+    <div class="exp-item"><div class="exp-row"><div class="exp-icon">🏡</div><div><div class="exp-name">Casa Rural Premium</div><p class="exp-desc">6 habitaciones con baño privado, salón común, cocina profesional y zonas exteriores en el sur de Mallorca.</p></div></div></div>
+    <div class="exp-item"><div class="exp-row"><div class="exp-icon">💪</div><div><div class="exp-name">Gimnasio Privado</div><p class="exp-desc">Equipamiento completo de fuerza funcional, recuperación y movilidad. Exclusivo para los huéspedes del retiro.</p></div></div></div>
+    <div class="exp-item"><div class="exp-row"><div class="exp-icon">🥗</div><div><div class="exp-name">Nutrición Personalizada</div><p class="exp-desc">Pensión completa adaptada a la carga de entrenamiento de cada día. Productos del huerto ecológico propio.</p></div></div></div>
+    <div class="exp-item"><div class="exp-row"><div class="exp-icon">🚴</div><div><div class="exp-name">Programa a Medida</div><p class="exp-desc">Entrenadores especializados diseñan el programa semanal según tu nivel y objetivos concretos.</p></div></div></div>
+    <div class="exp-item"><div class="exp-row"><div class="exp-icon">✈️</div><div><div class="exp-name">Traslado Incluido</div><p class="exp-desc">Recogida y regreso al aeropuerto de Palma incluidos en el precio. Sin sorpresas logísticas.</p></div></div></div>
+    <div class="exp-item"><div class="exp-row"><div class="exp-icon">🌿</div><div><div class="exp-name">Huerto Ecológico</div><p class="exp-desc">La finca tiene huerto propio. Lo que llega a tu plato ha crecido a metros de donde lo comes.</p></div></div></div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como">
+  <div class="s-label">Cómo funciona</div>
+  <h2 class="s-title">Del formulario <em>a la pista</em></h2>
+  <p class="s-body">Proceso sencillo en 4 pasos. Te confirmamos en menos de 24 horas.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Elige tu retiro</div><p class="step-desc">Selecciona el training camp que encaja con tus objetivos y la fecha que te va mejor.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Rellena el formulario</div><p class="step-desc">Cuéntanos tus objetivos, nivel deportivo e intolerancias para personalizar tu experiencia desde el primer día.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Confirmamos en 24h</div><p class="step-desc">Te contactamos por WhatsApp para resolver dudas y confirmar tu plaza. Pago por transferencia o tarjeta.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">A entrenar</div><p class="step-desc">Te recogemos en el aeropuerto. A partir de ahí, solo tienes que centrarte en ti.</p></div></div>
+  </div>
+</section>
+
+<!-- FORMULARIO -->
+<section id="inscripcion">
+  <div class="form-header">
+    <div class="s-label">Reserva tu plaza</div>
+    <h2 class="s-title">¿Cuándo viene <em>tu turno?</em></h2>
+    <p class="s-body">Plazas limitadas a 12 personas por retiro. Te contactamos en menos de 24 horas.</p>
+  </div>
+  <form id="mainForm" onsubmit="submitForm(event)">
+    <div class="form-fields">
+      <div class="form-group">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" placeholder="Tu nombre" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="tu@email.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="telefono">Teléfono / WhatsApp</label>
+        <input type="tel" id="telefono" placeholder="+34 600 000 000" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label for="pais">País de residencia</label>
+        <input type="text" id="pais" placeholder="España, UK, Alemania..." autocomplete="country-name">
+      </div>
+      <div class="form-group">
+        <label for="retiro">Retiro o evento de interés</label>
+        <select id="retiro" required>
+          <option value="">Selecciona una opción</option>
+          <optgroup label="Training Camps 2026">
+            <option value="yoga-feb">Retiro de Yoga — 7-13 Feb (COMPLETO)</option>
+            <option value="running-mar">Running Camp — 14-20 Mar</option>
+            <option value="ciclismo-abr">Cycling Camp — 4-10 Abr (últimas plazas)</option>
+            <option value="fitness-may">Fitness Camp — 2-8 May</option>
+            <option value="triatlon-sep">Triathlon Camp — 5-11 Sep</option>
+            <option value="yoga-dic">Retiro de Cierre — 12-18 Dic</option>
+          </optgroup>
+          <optgroup label="Eventos Semanales Mayo">
+            <option value="cycling-10may">Cycling Club — Sáb 10 May</option>
+            <option value="training-17may">Functional Training — Sáb 17 May</option>
+            <option value="running-24may">Running Club — Sáb 24 May</option>
+            <option value="yoga-25may">Yoga al amanecer — Dom 25 May</option>
+          </optgroup>
+          <option value="otro">Quiero más información</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="nivel">Nivel deportivo</label>
+        <select id="nivel">
+          <option value="">Selecciona tu nivel</option>
+          <option>Principiante — entreno regularmente</option>
+          <option>Intermedio — 3-4 días por semana</option>
+          <option>Avanzado — con objetivos específicos</option>
+          <option>Élite / Profesional</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="objetivos">Objetivos y comentarios</label>
+        <textarea id="objetivos" placeholder="Cuéntanos tus objetivos, si tienes alguna competición en mente, intolerancias o cualquier detalle que quieras compartir..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" required>
+          Acepto la política de privacidad y que Es Torrent se ponga en contacto conmigo para confirmar la reserva.
+        </label>
+      </div>
+    </div>
+    <button type="submit" class="btn-submit">Solicitar mi plaza →</button>
+    <p class="form-note">Sin compromiso de pago. Te contactamos en menos de 24 horas.</p>
+  </form>
+  <div class="form-success" id="formSuccess">
+    <div class="success-icon">🌿</div>
+    <div class="success-title">¡Solicitud recibida!</div>
+    <p class="success-body">Te contactaremos por WhatsApp o email en menos de 24 horas para confirmar tu plaza y resolver cualquier duda.</p>
+    <a href="https://wa.me/34600000000?text=Hola%2C%20acabo%20de%20enviar%20el%20formulario%20de%20Es%20Torrent" class="whatsapp-btn" target="_blank">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Contactar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">ES TORRENT</div>
+  <p class="footer-tagline">Wellness &amp; Sports Retreat<br>Sur de Mallorca · Illes Balears</p>
+  <div class="footer-cols">
+    <div>
+      <div class="footer-col-title">Retiros</div>
+      <ul class="footer-links">
+        <li><a href="#retiros">Running Camp</a></li>
+        <li><a href="#retiros">Cycling Camp</a></li>
+        <li><a href="#retiros">Fitness &amp; Fuerza</a></li>
+        <li><a href="#retiros">Yoga &amp; Bienestar</a></li>
+        <li><a href="#retiros">Triatlón</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="mailto:hola@estorrent.com">hola@estorrent.com</a></li>
+        <li><a href="https://wa.me/34600000000">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#inscripcion">Reservar plaza</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Es Torrent · Mallorca</span>
+    <span>Entrenar · Descansar · Rendir</span>
+    <span>Política de privacidad</span>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<a href="#inscripcion" class="fab" id="fab">Reservar plaza</a>
+
+<!-- MODAL (bottom sheet) -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div>
+        <div class="modal-sport" id="mSport"></div>
+        <div class="modal-title" id="mTitle"></div>
+        <div class="modal-dates" id="mDates"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">Incluye</div>
+        <ul class="modal-list" id="mIncludes"></ul>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Programa</div>
+        <ul class="modal-list" id="mProgram"></ul>
+      </div>
+      <div class="modal-price-row">
+        <span class="modal-price-label">Precio por persona</span>
+        <span class="modal-price-val">2.250€ <small>todo incluido</small></span>
+      </div>
+      <button class="btn-modal-cta" onclick="scrollToFormFromModal()">Solicitar mi plaza →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DRAWER ──
+function toggleDrawer() {
+  const d = document.getElementById('drawer');
+  const h = document.getElementById('hamburger');
+  const open = d.classList.toggle('open');
+  h.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── FAB hide on form ──
+const fab = document.getElementById('fab');
+const formSection = document.getElementById('inscripcion');
+const obs = new IntersectionObserver(entries => {
+  fab.classList.toggle('hidden', entries[0].isIntersecting);
+}, { threshold: 0.1 });
+obs.observe(formSection);
+
+// ── MODAL DATA ──
+const retiros = {
+  'running-marzo': {
+    sport:'Running', title:'Running Camp — Primavera',
+    dates:'14–20 Marzo 2026 · 8 plazas disponibles',
+    includes:['Alojamiento en habitación privada','Pensión completa adaptada al entrenamiento','Entrenador de running (7 días)','Nutricionista deportivo','Traslado aeropuerto incluido','Gimnasio y zona de recuperación','Welcome pack'],
+    program:['Días 1–2: adaptación y test de nivel','Días 3–5: trabajo de calidad (series, tempo, fondo)','Día 6: recuperación activa + charla de nutrición','Día 7: rodaje final y valoración del camp'],
+    formVal:'running-mar'
+  },
+  'ciclismo-abril': {
+    sport:'Ciclismo', title:'Cycling Camp — Mallorca 312',
+    dates:'4–10 Abril 2026 · 2 plazas disponibles',
+    includes:['Alojamiento en habitación privada','Pensión completa adaptada al entrenamiento','Entrenador ciclista especializado','Rutas personalizadas por los puertos de Mallorca','Apoyo en carretera','Traslado aeropuerto incluido','Welcome pack'],
+    program:['Días 1–2: rutas suaves de adaptación (80–100 km)','Días 3–4: salidas largas y trabajo de puertos','Día 5: preparación específica Mallorca 312','Día 6: recuperación y estiramientos guiados','Día 7: análisis del rendimiento'],
+    formVal:'ciclismo-abr'
+  },
+  'fitness-mayo': {
+    sport:'Fitness & Fuerza', title:'Fitness Camp — Recuperación',
+    dates:'2–8 Mayo 2026 · 7 plazas disponibles',
+    includes:['Alojamiento en habitación privada','Pensión completa con foco en recuperación','Entrenador de fuerza funcional','Nutricionista especializado','Sesiones de movilidad y foam rolling','Traslado aeropuerto incluido','Welcome pack'],
+    program:['Días 1–2: evaluación de movilidad y patrones','Días 3–5: sesiones de fuerza y acondicionamiento','Día 6: taller de nutrición y cocina saludable','Día 7: sesión de movilidad final'],
+    formVal:'fitness-may'
+  },
+  'yoga-febrero': {
+    sport:'Yoga & Bienestar', title:'Retiro de Yoga — Febrero',
+    dates:'7–13 Febrero 2026 · COMPLETO',
+    includes:['Alojamiento en habitación privada','Pensión completa con productos del huerto','Profesor de yoga certificado (mañana y tarde)','Meditación guiada diaria','Paseos por la naturaleza guiados','Traslado aeropuerto incluido','Welcome pack'],
+    program:['Mañanas: yoga (75 min) + meditación','Tardes: yin yoga o taller temático','Un día: excursión por el litoral del sur','Última tarde: ceremonia de cierre'],
+    formVal:'yoga-feb'
+  },
+  'triatlon-sep': {
+    sport:'Triatlón', title:'Triathlon Camp — Septiembre',
+    dates:'5–11 Septiembre 2026 · 9 plazas disponibles',
+    includes:['Alojamiento en habitación privada','Pensión completa adaptada al entrenamiento','Entrenador de triatlón especializado','Natación en mar abierto','Rutas ciclistas + rodajes de running','Traslado aeropuerto incluido','Welcome pack'],
+    program:['Día 1: llegada y evaluación por disciplina','Días 2–3: técnica en natación y ciclismo','Días 4–5: bloque de running y transiciones','Día 6: simulacro de triatlón sprint','Día 7: análisis y regreso'],
+    formVal:'triatlon-sep'
+  },
+  'yoga-diciembre': {
+    sport:'Yoga & Meditación', title:'Retiro de Cierre — Diciembre',
+    dates:'12–18 Diciembre 2026 · 10 plazas disponibles',
+    includes:['Alojamiento en habitación privada','Pensión completa de temporada','Profesor de yoga y meditación','Taller de escritura reflexiva','Baño de sonido','Traslado aeropuerto incluido','Welcome pack'],
+    program:['Mañanas: yoga restaurativo al amanecer','Tardes: taller temático de introspección','Un día: excursión a pie por el sur','Última noche: ceremonia de cierre del año'],
+    formVal:'yoga-dic'
+  }
+};
+
+let currentRetiroVal = '';
+
+function openModal(id) {
+  const r = retiros[id];
+  if (!r) return;
+  document.getElementById('mSport').textContent = r.sport;
+  document.getElementById('mTitle').textContent = r.title;
+  document.getElementById('mDates').textContent = r.dates;
+  document.getElementById('mIncludes').innerHTML = r.includes.map(i=>`<li>${i}</li>`).join('');
+  document.getElementById('mProgram').innerHTML = r.program.map(i=>`<li>${i}</li>`).join('');
+  currentRetiroVal = r.formVal;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function scrollToFormFromModal() {
+  if (currentRetiroVal) document.getElementById('retiro').value = currentRetiroVal;
+  closeModalDirect();
+  setTimeout(() => document.getElementById('inscripcion').scrollIntoView({behavior:'smooth'}), 100);
+}
+function scrollToForm() {
+  document.getElementById('inscripcion').scrollIntoView({behavior:'smooth'});
+}
+
+// ── FORM ──
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// ── SWIPE DOWN TO CLOSE MODAL ──
+let startY = 0;
+document.getElementById('modalContent').addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, {passive:true});
+document.getElementById('modalContent').addEventListener('touchmove', e => {
+  const dy = e.touches[0].clientY - startY;
+  if (dy > 60) closeModalDirect();
+}, {passive:true});
+
+// ── ESC ──
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModalDirect(); closeDrawer(); } });
+</script>
+</body>
+</html>
